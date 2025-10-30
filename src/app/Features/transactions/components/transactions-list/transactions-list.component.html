@@ -1,0 +1,47 @@
+<p-table [value]="transactions" [tableStyle]="{'min-width': '60rem'}" (sortFunction)="customSort($event)" >
+    <ng-template #header>
+        <tr>
+            <th  style="width:20%">
+                <div class="flex items-center gap-2">
+                    Id
+                    <p-sortIcon field="id" />
+                </div>
+            </th>
+            <th  style="width:20%">
+                <div class="flex items-center gap-2">
+                   Transaction Type
+                    <p-sortIcon field="type" />
+                </div>
+            </th>
+            <th pSortableColumn="amount" style="width:20%">
+                <div class="flex items-center gap-2">
+                    Amount
+                    <p-sortIcon field="amount" />
+                </div>
+            </th>
+            <th  style="width:20%">
+                <div class="flex items-center gap-2">
+                    Description
+                    <p-sortIcon field="description" />
+                </div>
+            </th>
+
+                 <th pSortableColumn="date" style="width:20%">
+                <div class="flex items-center gap-2">
+                    Date
+                    <p-sortIcon field="date" />
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-transaction>
+        <tr>
+            <td>{{ transaction.id }}</td>
+            <td>{{ transaction.type }}</td>
+            <td>{{ transaction.amount }}</td>
+            <td>{{ transaction.description }}</td>
+            <td>{{ transaction.date }}</td>
+
+        </tr>
+    </ng-template>
+</p-table>

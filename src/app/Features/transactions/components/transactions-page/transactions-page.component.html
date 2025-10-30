@@ -1,0 +1,38 @@
+<div class="container">
+    <div class="row pt-5 py-4">
+        <div class="col-4 type-container position-relative">
+            <ng-select placeholder="Type" name="type" [items]="types" [clearable]="false" [(ngModel)]="selectedType"
+                (change)="onTypeChange($event)">
+                
+            </ng-select>
+            <i class="fa-solid fa-xmark icon position-absolute" [hidden]="!selectedType" (click)="onTypeClear()"></i>
+        </div>
+
+        <div class="col-4">
+            <input type="text" class="form-control" bsDatepicker name="date" id="date" placeholder="Choose date"
+                [bsConfig]="{ dateInputFormat: 'DD-MM-YYYY', containerClass: 'theme-blue' }" [(ngModel)]="selectedDate"
+                (bsValueChange)="onDateChange($event)" />
+        </div>
+
+        <div class="col-4">
+            <button class="add_btn px-4 py-2" (click)="openAddTransactionDialog()"> Add Transaction </button>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="">
+    <app-transactions-list [transactions]="transactions"></app-transactions-list>
+</div>
+
+
+<div class="container my-5">
+    @if(debitTransactions.length >0){
+        <p> <span class="fw-bold me-4"> Total debit Transactions : </span>  {{debitTransactions.length}}  - <span class="fw-bold me-4 ms-2"> Amounts : </span>  {{debitTotal}} EGP</p> 
+    }
+    @if(cridetTransactions.length>0){
+        <p> <span class="fw-bold me-4" >  Total cridet Transactions :</span>  {{cridetTransactions.length}} - <span class="fw-bold me-4 ms-2"> Amounts :</span> {{creditTotal}} EGP</p> 
+    }
+</div>
+

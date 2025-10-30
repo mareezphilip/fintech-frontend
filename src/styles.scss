@@ -1,1 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import 'ngx-toastr/toastr';
+
+
+
+.bs-datepicker {
+  z-index: 2000 !important;
+}
+
+:host ::ng-deep body .p-dialog-mask.p-component-overlay {
+  backdrop-filter: blur(5px) !important;
+}
+
+.ng-select.ng-select-opened .ng-select-container{
+  z-index: 5 !important;
+}

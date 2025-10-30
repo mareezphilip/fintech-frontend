@@ -1,0 +1,48 @@
+<h5 mat-dialog-title class="pb-3">Add New Transaction</h5>
+
+<mat-dialog-content>
+    <form #transactionform="ngForm" (submit)="addTransaction(transactionform)">
+        <div class="my-1 position-relative" [ngStyle]="{'border': (transactionDto.type == null &&  submitted) ? '1px solid red' : '' }">
+            <ng-select placeholder="Type" name="transaction-type" [clearable]="false" [items]="transactiontypes"
+                required [(ngModel)]="transactionDto.type" #type="ngModel" 
+                >
+            </ng-select>
+            <i class="fa-solid fa-xmark icon position-absolute" [hidden]="!transactionDto.type"
+                (click)="onTypeClear()"></i>
+        
+
+        </div>
+
+
+
+        <div class="my-1">
+            <label for="amount"> amount </label>
+            <input class="form-control" id="amount" name="amount" type="text" [(ngModel)]="transactionDto.amount"
+                #amount="ngModel" required min="1"
+                [ngClass]="{ 'border-danger': amount.invalid && amount.touched }">
+
+            <div class="text-danger" *ngIf="amount.invalid && amount.touched">
+                <div *ngIf="amount.errors?.['required']">Amount is required.</div>
+                <div *ngIf="amount.errors?.['min']">Amount must be greater than 0.</div>
+            </div>
+        </div>
+
+        <div class="my-1">
+            <label for="amount"> Description </label>
+            <textarea class="form-control" id="description" name="description" type="text" col="3" #description="ngModel"
+                [(ngModel)]="transactionDto.description">
+            </textarea>
+
+        </div>
+
+
+
+
+    </form>
+</mat-dialog-content>
+
+
+<mat-dialog-actions class="py-4 row justify-content-around">
+    <button mat-button mat-dialog-close class="cancelBtn py-2" (click)="closeDialog()">Cancel</button>
+    <button class="addBtn py-2" (click)="addTransaction(transactionform)">Add Transaction</button>
+</mat-dialog-actions>
